@@ -1383,7 +1383,7 @@
       <option value="mar">Marea · escena inmersiva bajo el agua, rayos de luz</option>
       <option value="cvec">Collage Vector · viñetas de línea con sus nombres</option>
       <option value="cvc">Colored Vector · línea azul con olas y sol de color</option></select>
-    <p class="hint" style="margin:4px 0 10px">Vector Moderno: formas planas recortadas, contornos negros, textura serigrafía, ocre · óxido · crema · azul marino. Moderno Mediterráneo: grandes formas planas en azules, turquesa y naranja, olas que fluyen y un sol, sobre papel crema. Cuaderno de Viaje: diseño limpio sobre fondo blanco con varias viñetas a tinta marrón y acuarela suave de los monumentos y emblemas del lugar, cada una con su nombre escrito a mano, «Greetings from» y el nombre grande en el centro, y pequeños dibujos decorativos del tema que elijas (o que invente la IA). Usa la orientación del cliente para decir qué emblemas salen. Marea: escena inmersiva enmarcada por un arco de roca o una ola, rayos de luz bajo el agua, azules profundos y naranjas. El color de línea y el fondo solo se usan en el estilo clásico.</p></div>
+    <p class="hint" style="margin:4px 0 10px">Vector Moderno: formas planas recortadas, contornos negros, textura serigrafía, ocre · óxido · crema · azul marino. Moderno Mediterráneo: grandes formas planas en azules, turquesa y naranja, olas que fluyen y un sol, sobre papel crema. Cuaderno de Viaje: diseño limpio sobre fondo blanco con varias viñetas a tinta marrón y acuarela suave de los monumentos y emblemas del lugar, cada una con su nombre escrito a mano, el nombre grande en el centro (sin «Greetings from»), y pequeños dibujos decorativos del tema que elijas (o que invente la IA). Usa la orientación del cliente para decir qué emblemas salen. Marea: escena inmersiva enmarcada por un arco de roca o una ola, rayos de luz bajo el agua, azules profundos y naranjas. El color de línea y el fondo solo se usan en el estilo clásico.</p></div>
     <div class="row" id="vc_colrow">
       <div><label>Color de la línea</label><select id="vc_color">
         <option value="dark slate grey (#37474F)">Gris pizarra</option>
@@ -2503,13 +2503,13 @@ STYLE — Cuaderno de Viaje: a CLEAN, charming hand-drawn souvenir design, like 
 • SEVERAL SEPARATE VIGNETTES (5 to 7) floating on a plain warm off-white background — NO frames, NO boxes, NO scene connecting them, plenty of white space between them. They show ${what}, completed if needed with small LOCAL ICONS that are not places (a typical food or pastry, a bicycle, a local animal, plant, object or tradition of ${d.destino}).
 • Each vignette is a fine, delicate PEN-AND-INK line drawing in sepia / dark brown, accurate and detailed but light, with LOOSE, SOFT WATERCOLOUR washes that stay partly inside and partly outside the lines: muted warm ochres and browns for stone, soft sky blue for water and sky, faded terracotta, sage green — a few vignettes have a soft round watercolour patch behind them (blue, beige or brown), like a blot. Light, airy, never fully coloured, never dark.
 • Each place vignette has its NAME hand-lettered next to it (above or below) in small, slightly irregular brown handwritten capitals — the real local name of that place, correctly spelled.
-• CENTRE: "Greetings from" in a thin brown handwritten script with small swashes and a curl on each side, and right under it "${d.destino.toUpperCase()}" BIG in a tall, condensed vintage display serif, brown, with a subtle hand-printed texture — the eye goes to the name first.
+• CENTRE: "${d.destino.toUpperCase()}" BIG in a tall, condensed vintage display serif, brown, with a subtle hand-printed texture — the eye goes to the name first. NO "Greetings from", NO "Bienvenue", NO "Souvenir de" or any other words above or around the name — the name stands alone (only small swashes or a curl on each side are allowed).
 ${cdvDeco(d)}
 • PALETTE: sepia / brown ink + light watercolour (ochre, sand, terracotta, sky blue, sage, a touch of coral red). No black, no heavy outlines, no flat vector shapes, no gradients, no 3D.
 
 LAYOUT (vertical 2:3): the name block in the middle; the vignettes arranged around it in a balanced, loose collage (bigger ones for the main emblem, smaller ones for the rest), all well inside the margins.${d.region?` "${d.region}" small, in handwritten capitals, under the name.`:''}${d.frase?`\n• SIGNATURE PHRASE: "${d.frase}" (print exactly as written, never translate it) — small, in brown handwriting, under the name.`:''}
 
-${d.borde==='line'?`BORDER: a thin hand-drawn brown frame line, with a generous margin, around the whole design.\n\n`:d.borde==='mosaic'?`BORDER — MOSAIC FRAME: a decorative tile border all around the design (about 7–8% of the image width on every side), made of ${(MJ_STYLES.find(x=>x.id===VC_MSEL)||MJ_STYLES[0]).en}. The LAST attached image shows this exact mosaic type: copy its tile layout and motifs, ${d.bcol==='orig'?'keeping its original colours':'recoloured in soft watercolour terracotta, ochre and sky blue with brown ink lines'}. The border never touches the vignettes or the name.\n\n`:''}TEXT: only "Greetings from", the destination name, the names of the places drawn${d.region?', the region':''}${d.frase?' and the signature phrase':''} — place names in ${L}, everything correctly spelled with every accent. No other words, no watermark.`;
+${d.borde==='line'?`BORDER: a thin hand-drawn brown frame line, with a generous margin, around the whole design.\n\n`:d.borde==='mosaic'?`BORDER — MOSAIC FRAME: a decorative tile border all around the design (about 7–8% of the image width on every side), made of ${(MJ_STYLES.find(x=>x.id===VC_MSEL)||MJ_STYLES[0]).en}. The LAST attached image shows this exact mosaic type: copy its tile layout and motifs, ${d.bcol==='orig'?'keeping its original colours':'recoloured in soft watercolour terracotta, ochre and sky blue with brown ink lines'}. The border never touches the vignettes or the name.\n\n`:''}TEXT: only the destination name, the names of the places drawn${d.region?', the region':''}${d.frase?' and the signature phrase':''} — place names in ${L}, everything correctly spelled with every accent. NEVER write "Greetings from" (even if the style reference shows it). No other words, no watermark.`;
 }
 const CDV_DECO={
   auto:null,
@@ -3458,7 +3458,7 @@ loadModels();
 /* ============================================================
    AVISO DE VERSIÓN NUEVA (evita quedarse con una copia antigua)
    ============================================================ */
-const APP_VERSION=126;
+const APP_VERSION=127;
 (async function(){
   try{
     const r=await fetch('https://api.github.com/repos/marcosguardiag/proyecto-souvenir/commits/main',{cache:'no-store'});
